@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chaabi Bank School Students</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #2c3e50);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: linear-gradient(90deg, #1a2a6c, #2c3e50);
+            color: white;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .title {
+            font-size: 28px;
+            font-weight: 700;
+        }
+        
+        .made-by {
+            font-style: italic;
+            font-size: 14px;
+            color: #ecf0f1;
+        }
+        
+        .search-section {
+            padding: 40px;
+            text-align: center;
+            background: white;
+        }
+        
+        .search-title {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        
+        .search-bar {
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 50px;
+            overflow: hidden;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 15px 25px;
+            border: none;
+            background: #f8f9fa;
+            font-size: 16px;
+            outline: none;
+        }
+        
+        .search-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        
+        .search-btn:hover {
+            background: #2980b9;
+        }
+        
+        .student-display {
+            padding: 30px;
+            text-align: center;
+            background: #f8f9fa;
+            display: none;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .student-display.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        .student-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .student-name {
+            color: #2c3e50;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+        
+        .student-description {
+            color: #7f8c8d;
+            font-size: 18px;
+            line-height: 1.6;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .create-student {
+            padding: 40px;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .section-title {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            font-weight: 500;
+            font-size: 18px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        
+        .btn-create {
+            background: #2ecc71;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            display: block;
+            margin: 30px auto 0;
+            transition: background 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-create:hover {
+            background: #27ae60;
+            transform: translateY(-2px);
+        }
+        
+        .students-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+            padding: 20px;
+        }
+        
+        .student-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            position: relative;
+        }
+        
+        .student-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .student-card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .student-card-body {
+            padding: 20px;
+        }
+        
+        .student-card-name {
+            color: #2c3e50;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .student-card-description {
+            color: #7f8c8d;
+            font-size: 16px;
+            line-height: 1.4;
+        }
+        
+        .delete-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+        }
+        
+        .operator-mode .delete-btn {
+            display: block;
+        }
+        
+        .no-students {
+            text-align: center;
+            padding: 40px;
+            color: #7f8c8d;
+            font-size: 18px;
+            grid-column: 1 / -1;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #7f8c8d;
+            font-size: 16px;
+            background: #f8f9fa;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .suggestion-box {
+            background: #fff8e1;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #ffc107;
+        }
+        
+        .suggestion-box h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .suggestion-form {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .suggestion-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #ffeaa7;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .suggestion-btn {
+            background: #ffc107;
+            color: #2c3e50;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .operator-section {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .operator-btn {
+            background: #9b59b6;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+            margin: 0 10px;
+        }
+        
+        .operator-btn:hover {
+            background: #8e44ad;
+        }
+        
+        .suggestion-view {
+            display: none;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 2px solid #ffc107;
+        }
+        
+        .operator-mode .suggestion-view {
+            display: block;
+        }
+        
+        .suggestion-item {
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .suggestion-text {
+            flex: 1;
+        }
+        
+        .suggestion-date {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+        
+        .suggestion-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .suggestion-like, .suggestion-dislike {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        
+        .suggestion-like {
+            color: #2ecc71;
+        }
+        
+        .suggestion-dislike {
+            color: #e74c3c;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal-title {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .modal-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .modal-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .modal-btn.confirm {
+            background: #3498db;
+            color: white;
+        }
+        
+        .modal-btn.cancel {
+            background: #e0e0e0;
+            color: #7f8c8d;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .search-bar {
+                flex-direction: column;
+                border-radius: 10px;
+            }
+            
+            .search-input {
+                border-radius: 10px 10px 0 0;
+            }
+            
+            .search-btn {
+                border-radius: 0 0 10px 10px;
+            }
+            
+            .students-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .suggestion-form {
+                flex-direction: column;
+            }
+            
+            .suggestion-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .suggestion-actions {
+                margin-top: 10px;
+                align-self: flex-end;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <div class="logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/BCP_Bank_Logo.svg/1200px-BCP_Bank_Logo.svg.png" alt="Chaabi Bank Logo">
+                </div>
+                <h1 class="title">Chaabi Bank School Students</h1>
+            </div>
+            <div class="made-by">Made by Sofian Kamar</div>
+        </header>
+        
+        <section class="search-section">
+            <h2 class="search-title">Search for a Student</h2>
+            <div class="search-bar">
+                <input type="text" class="search-input" placeholder="Type student name here...">
+                <button class="search-btn">Search</button>
+            </div>
+        </section>
+        
+        <section class="student-display" id="studentDisplay">
+            <img src="https://via.placeholder.com/180" alt="Student Photo" class="student-photo" id="displayPhoto">
+            <h2 class="student-name" id="displayName">Student Name</h2>
+            <p class="student-description" id="displayDescription">Student description will appear here.</p>
+        </section>
+        
+        <section class="create-student">
+            <h2 class="section-title">Create New Student</h2>
+            
+            <form id="studentForm">
+                <div class="form-group">
+                    <label for="studentName">Full Name</label>
+                    <input type="text" id="studentName" class="form-control" placeholder="Enter student name" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentDescription">Description</label>
+                    <textarea id="studentDescription" class="form-control" rows="4" placeholder="Enter student description" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="studentPhoto">Photo URL</label>
+                    <input type="url" id="studentPhoto" class="form-control" placeholder="Enter photo URL" required>
+                    <small>You can use image hosting services like <a href="https://imgbb.com/" target="_blank">imgbb.com</a> to upload images and get URLs</small>
+                </div>
+                <button type="submit" class="btn-create">Create Student</button>
+            </form>
+            
+            <h2 class="section-title" style="margin-top: 50px;">All Students</h2>
+            <div class="students-grid" id="studentsGrid">
+                <div class="no-students">No students added yet. Use the form above to create student profiles.</div>
+            </div>
+        </section>
+        
+        <section class="suggestion-box">
+            <h3>Suggestions & Feedback</h3>
+            <div class="suggestion-form">
+                <input type="text" class="suggestion-input" placeholder="Type your name and suggestions here...">
+                <button class="suggestion-btn">Submit</button>
+            </div>
+            
+            <div class="suggestion-view" id="suggestionView">
+                <h3 style="margin-top: 20px;">Suggestions Management</h3>
+                <div id="suggestionsList">
+                    <p class="no-suggestions">No suggestions yet.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="operator-section">
+            <button class="operator-btn" id="operatorBtn">Operator Access</button>
+            <button class="operator-btn" id="viewSuggestionsBtn">View Suggestions</button>
+        </section>
+        
+        <footer>
+            <p>Chaabi Bank School Students Portal &copy; 2023. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <div class="modal" id="operatorModal">
+        <div class="modal-content">
+            <h2 class="modal-title">Operator Access</h2>
+            <input type="password" class="modal-input" id="operatorCode" placeholder="Enter access code">
+            <div class="modal-buttons">
+                <button class="modal-btn confirm" id="operatorConfirm">Confirm</button>
+                <button class="modal-btn cancel" id="operatorCancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load students and suggestions from localStorage
+            loadStudents();
+            loadSuggestions();
+            checkExpiredSuggestions();
+            
+            // Search functionality
+            const searchInput = document.querySelector('.search-input');
+            const searchBtn = document.querySelector('.search-btn');
+            const studentDisplay = document.getElementById('studentDisplay');
+            
+            searchBtn.addEventListener('click', searchStudent);
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchStudent();
+                }
+            });
+            
+            // Add new student
+            const studentForm = document.getElementById('studentForm');
+            studentForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                addStudent();
+            });
+            
+            // Operator access functionality
+            const operatorBtn = document.getElementById('operatorBtn');
+            const viewSuggestionsBtn = document.getElementById('viewSuggestionsBtn');
+            const operatorModal = document.getElementById('operatorModal');
+            const operatorCode = document.getElementById('operatorCode');
+            const operatorConfirm = document.getElementById('operatorConfirm');
+            const operatorCancel = document.getElementById('operatorCancel');
+            
+            let isOperator = false;
+            
+            operatorBtn.addEventListener('click', function() {
+                operatorModal.classList.add('active');
+                operatorCode.value = '';
+            });
+            
+            viewSuggestionsBtn.addEventListener('click', function() {
+                if (isOperator) {
+                    // Already an operator, just show suggestions
+                    document.getElementById('suggestionView').style.display = 'block';
+                } else {
+                    // Not an operator, ask for code
+                    alert('You need operator access to view suggestions.');
+                    operatorModal.classList.add('active');
+                    operatorCode.value = '';
+                }
+            });
+            
+            operatorConfirm.addEventListener('click', function() {
+                if (operatorCode.value === '9939') {
+                    isOperator = true;
+                    document.body.classList.add('operator-mode');
+                    document.getElementById('suggestionView').style.display = 'block';
+                    alert('Operator access granted. You can now delete students and manage suggestions.');
+                    operatorModal.classList.remove('active');
+                } else {
+                    alert('Incorrect access code. Please try again.');
+                    operatorCode.value = '';
+                }
+            });
+            
+            operatorCancel.addEventListener('click', function() {
+                operatorModal.classList.remove('active');
+            });
+            
+            // Suggestion box functionality
+            const suggestionInput = document.querySelector('.suggestion-input');
+            const suggestionBtn = document.querySelector('.suggestion-btn');
+            
+            suggestionBtn.addEventListener('click', function() {
+                if (suggestionInput.value.trim() !== '') {
+                    addSuggestion(suggestionInput.value);
+                    alert('Thank you for your suggestion!');
+                    suggestionInput.value = '';
+                } else {
+                    alert('Please enter your suggestion before submitting.');
+                }
+            });
+            
+            suggestionInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    suggestionBtn.click();
+                }
+            });
+            
+            function searchStudent() {
+                const searchValue = searchInput.value.trim().toLowerCase();
+                if (searchValue === '') return;
+                
+                const students = JSON.parse(localStorage.getItem('students')) || [];
+                const foundStudent = students.find(student => 
+                    student.name.toLowerCase() === searchValue
+                );
+                
+                if (foundStudent) {
+                    document.getElementById('displayName').textContent = foundStudent.name;
+                    document.getElementById('displayDescription').textContent = foundStudent.description;
+                    document.getElementById('displayPhoto').src = foundStudent.photo;
+                    studentDisplay.classList.add('active');
+                } else {
+                    alert('Student not found!');
+                }
+            }
+            
+            function addStudent() {
+                const name = document.getElementById('studentName').value;
+                const description = document.getElementById('studentDescription').value;
+                const photo = document.getElementById('studentPhoto').value;
+                
+                const newStudent = {
+                    name,
+                    description,
+                    photo
+                };
+                
+                const students = JSON.parse(localStorage.getItem('students')) || [];
+                students.push(newStudent);
+                localStorage.setItem('students', JSON.stringify(students));
+                
+                // Add to grid
+                addStudentToGrid(newStudent);
+                
+                // Reset form
+                studentForm.reset();
+                
+                // Remove no students message if it exists
+                const noStudents = document.querySelector('.no-students');
+                if (noStudents) {
+                    noStudents.remove();
+                }
+                
+                alert('Student added successfully!');
+            }
+            
+            function loadStudents() {
+                const students = JSON.parse(localStorage.getItem('students')) || [];
+                const studentsGrid = document.getElementById('studentsGrid');
+                
+                if (students.length === 0) return;
+                
+                studentsGrid.innerHTML = '';
+                
+                students.forEach(student => {
+                    addStudentToGrid(student);
+                });
+            }
+            
+            function addStudentToGrid(student) {
+                const studentsGrid = document.getElementById('studentsGrid');
+                
+                const card = document.createElement('div');
+                card.className = 'student-card';
+                card.innerHTML = `
+                    <button class="delete-btn">×</button>
+                    <img src="${student.photo}" alt="${student.name}" class="student-card-img">
+                    <div class="student-card-body">
+                        <h3 class="student-card-name">${student.name}</h3>
+                        <p class="student-card-description">${student.description.substring(0, 60)}...</p>
+                    </div>
+                `;
+                
+                // Add delete functionality
+                const deleteBtn = card.querySelector('.delete-btn');
+                deleteBtn.addEventListener('click', function() {
+                    if (confirm(`Are you sure you want to delete ${student.name}?`)) {
+                        deleteStudent(student.name);
+                        card.remove();
+                        
+                        // Check if grid is empty and show message
+                        const students = JSON.parse(localStorage.getItem('students')) || [];
+                        if (students.length === 0) {
+                            studentsGrid.innerHTML = '<div class="no-students">No students added yet. Use the form above to create student profiles.</div>';
+                        }
+                    }
+                });
+                
+                studentsGrid.appendChild(card);
+            }
+            
+            function deleteStudent(name) {
+                let students = JSON.parse(localStorage.getItem('students')) || [];
+                students = students.filter(student => student.name !== name);
+                localStorage.setItem('students', JSON.stringify(students));
+            }
+            
+            function addSuggestion(text) {
+                const suggestions = JSON.parse(localStorage.getItem('suggestions')) || [];
+                const newSuggestion = {
+                    id: Date.now(),
+                    text: text,
+                    date: new Date().toISOString(),
+                    likes: 0,
+                    dislikes: 0
+                };
+                
+                suggestions.push(newSuggestion);
+                localStorage.setItem('suggestions', JSON.stringify(suggestions));
+                
+                // Refresh suggestions list if visible
+                if (isOperator) {
+                    loadSuggestions();
+                }
+            }
+            
+            function loadSuggestions() {
+                const suggestions = JSON.parse(localStorage.getItem('suggestions')) || [];
+                const suggestionsList = document.getElementById('suggestionsList');
+                
+                if (suggestions.length === 0) {
+                    suggestionsList.innerHTML = '<p class="no-suggestions">No suggestions yet.</p>';
+                    return;
+                }
+                
+                suggestionsList.innerHTML = '';
+                
+                suggestions.forEach(suggestion => {
+                    const suggestionItem = document.createElement('div');
+                    suggestionItem.className = 'suggestion-item';
+                    suggestionItem.innerHTML = `
+                        <div class="suggestion-text">
+                            <p>${suggestion.text}</p>
+                            <div class="suggestion-date">${new Date(suggestion.date).toLocaleDateString()}</div>
+                        </div>
+                        <div class="suggestion-actions">
+                            <button class="suggestion-like" data-id="${suggestion.id}">👍 <span>${suggestion.likes || 0}</span></button>
+                            <button class="suggestion-dislike" data-id="${suggestion.id}">👎 <span>${suggestion.dislikes || 0}</span></button>
+                        </div>
+                    `;
+                    
+                    // Add like/dislike functionality
+                    const likeBtn = suggestionItem.querySelector('.suggestion-like');
+                    const dislikeBtn = suggestionItem.querySelector('.suggestion-dislike');
+                    
+                    likeBtn.addEventListener('click', function() {
+                        likeSuggestion(suggestion.id);
+                    });
+                    
+                    dislikeBtn.addEventListener('click', function() {
+                        dislikeSuggestion(suggestion.id);
+                    });
+                    
+                    suggestionsList.appendChild(suggestionItem);
+                });
+            }
+            
+            function likeSuggestion(id) {
+                if (!isOperator) {
+                    alert('You need operator access to rate suggestions.');
+                    return;
+                }
+                
+                const suggestions = JSON.parse(localStorage.getItem('suggestions')) || [];
+                const suggestionIndex = suggestions.findIndex(s => s.id === id);
+                
+                if (suggestionIndex !== -1) {
+                    suggestions[suggestionIndex].likes = (suggestions[suggestionIndex].likes || 0) + 1;
+                    localStorage.setItem('suggestions', JSON.stringify(suggestions));
+                    loadSuggestions();
+                }
+            }
+            
+            function dislikeSuggestion(id) {
+                if (!isOperator) {
+                    alert('You need operator access to rate suggestions.');
+                    return;
+                }
+                
+                const suggestions = JSON.parse(localStorage.getItem('suggestions')) || [];
+                const suggestionIndex = suggestions.findIndex(s => s.id === id);
+                
+                if (suggestionIndex !== -1) {
+                    suggestions[suggestionIndex].dislikes = (suggestions[suggestionIndex].dislikes || 0) + 1;
+                    localStorage.setItem('suggestions', JSON.stringify(suggestions));
+                    loadSuggestions();
+                }
+            }
+            
+            function checkExpiredSuggestions() {
+                const suggestions = JSON.parse(localStorage.getItem('suggestions')) || [];
+                const threeDaysAgo = new Date();
+                threeDaysAgo.setDate(threeDaysAgo.getDate() - 3);
+                
+                const validSuggestions = suggestions.filter(suggestion => {
+                    return new Date(suggestion.date) > threeDaysAgo;
+                });
+                
+                if (validSuggestions.length !== suggestions.length) {
+                    localStorage.setItem('suggestions', JSON.stringify(validSuggestions));
+                    
+                    // Refresh suggestions list if visible
+                    if (isOperator) {
+                        loadSuggestions();
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
